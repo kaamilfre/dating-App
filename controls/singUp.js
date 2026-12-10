@@ -34,9 +34,9 @@ export var singUp = async(req,res)=>{
     let All_info = await API_Location.json();
     let Data_user_location = All_info.address;
     
-    let country = Data_user_location.country
+    let country = Data_user_location.country || 'Unknown 🌏'
     let city = Data_user_location.city||'Unknown City 🙅🏼‍♀️'
-    let State = Data_user_location.state
+    let State = Data_user_location.state||'Unknown 🏙️'
 
     const hashed_pass = secure.hashSync(password,10);
     const hashed_OTP = secure.hashSync(code_OTP,10);
