@@ -1,0 +1,49 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "./lib/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+
+enum Role {
+  USER
+  ADMIN
+}
+
+model users {
+  id Int @id @default(autoincrement()) @unique
+  name String
+  email String @unique
+  phone String
+  password String
+  profile String? @default("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRhkCIhHjLzGa0sMVjufTui3vq5A5P2Uf0YLXPrDwOaqA&s=10")
+  
+  country String @default("Unknow")
+  city String @default("Unknow")
+  state String @default("Unknow")
+  deviceType String
+  lastSeen DateTime @default(now())
+  code_OTP String?
+  role Role @default(USER)
+
+  messages messages[]
+}
+
+
+model messages {
+  id Int @id @default(autoincrement())
+  message String
+  time String
+
+  userId Int
+  user users @relation(fields:[userId],references:[id],onDelete:Cascade)
+}
+
